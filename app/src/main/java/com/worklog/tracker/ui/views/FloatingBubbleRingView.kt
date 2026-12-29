@@ -76,8 +76,8 @@ class FloatingBubbleRingView @JvmOverloads constructor(
         canvas.drawOval(rect, trackPaint)
 
         arcPaint.color = when (status) {
-            ShiftStatus.RUNNING -> ContextCompat.getColor(context, R.color.wl_ring_sec)
-            ShiftStatus.PAUSED -> ContextCompat.getColor(context, R.color.wl_ring_min)
+            ShiftStatus.RUNNING -> customSecColor ?: ContextCompat.getColor(context, R.color.wl_ring_sec)
+            ShiftStatus.PAUSED -> customMinColor ?: ContextCompat.getColor(context, R.color.wl_ring_min)
             else -> ContextCompat.getColor(context, R.color.wl_status_idle)
         }
         val sweep = if (status != null) ((elapsedMs % 60_000L) / 60_000f) * 360f else 0f
@@ -92,5 +92,17 @@ class FloatingBubbleRingView @JvmOverloads constructor(
             canvas.drawText(main, cx, cy + 2f * density, textPaint)
             canvas.drawText(label, cx, cy + 12f * density, subPaint)
         }
+    }
+
+    // WORKLOG_BUBBLE_COLORS
+    private var customSecColor: Int? = null
+    private var customMinColor: Int? = null
+    private var customHrColor: Int? = null
+
+    fun setRingColors(secColor: Int, minColor: Int, hrColor: Int) {
+        customSecColor = secColor
+        customMinColor = minColor
+        customHrColor = hrColor
+        invalidate()
     }
 }

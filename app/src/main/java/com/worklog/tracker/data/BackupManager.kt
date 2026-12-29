@@ -1,3 +1,4 @@
+// WORKLOG_BACKUP_GUARD
 package com.worklog.tracker.data
 
 import android.content.Context

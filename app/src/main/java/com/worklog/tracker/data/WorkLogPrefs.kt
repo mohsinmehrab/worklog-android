@@ -94,4 +94,17 @@ class WorkLogPrefs(context: Context) {
         const val THEME_AUTO = "auto"
         const val THEME_DAY = "day"
     }
+
+    // WORKLOG_RING_COLORS
+    var ringColorHr: Int
+        get() = prefs.getInt("ring_color_hr", android.graphics.Color.parseColor("#F59E0B"))
+        set(value) = prefs.edit().putInt("ring_color_hr", value).apply()
+
+    var ringColorMin: Int
+        get() = prefs.getInt("ring_color_min", android.graphics.Color.parseColor("#38BDF8"))
+        set(value) = prefs.edit().putInt("ring_color_min", value).apply()
+
+    var ringColorSec: Int
+        get() = prefs.getInt("ring_color_sec", android.graphics.Color.parseColor("#2DD4BF"))
+        set(value) = prefs.edit().putInt("ring_color_sec", value).apply()
 }
