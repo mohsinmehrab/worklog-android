@@ -157,6 +157,8 @@ class ShiftDetailsActivity : AppCompatActivity(), AppStateNotifier.Listener {
 
     override fun onResume() {
         super.onResume()
+        val prefs = (application as WorkLogApp).prefs
+        dialView.setRingColors(prefs.ringColorHr, prefs.ringColorMin, prefs.ringColorSec)
         if (!isCreating && !isEditing) {
             if (!reloadFromDb()) {
                 finish()

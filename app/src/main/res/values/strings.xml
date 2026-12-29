@@ -65,8 +65,8 @@
     <string name="cd_toggle_view">Toggle list or grid view</string>
     <string name="cd_export">Export CSV</string>
     <string name="ring_legend_hr">Hr (24h)</string>
-    <string name="ring_legend_sec">Sec (60s)</string>
     <string name="ring_legend_min">Min (60m)</string>
+    <string name="ring_legend_sec">Sec (60s)</string>
     <string name="details_title">Details</string>
     <string name="status_completed">COMPLETED</string>
     <string name="add_a_break">Add a break</string>

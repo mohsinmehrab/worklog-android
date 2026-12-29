@@ -202,6 +202,8 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
 
     override fun onResume() {
         super.onResume()
+        val prefs = (requireActivity().application as WorkLogApp).prefs
+        timerDial.setRingColors(prefs.ringColorHr, prefs.ringColorMin, prefs.ringColorSec)
         refreshAll()
         startTicker()
     }

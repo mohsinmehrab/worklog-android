@@ -76,6 +76,18 @@ class WorkTimerDialView @JvmOverloads constructor(
     private var statusText: String = context.getString(R.string.status_idle)
     private var currentStatus: ShiftStatus? = null
 
+    fun setRingColors(hrColor: Int, minColor: Int, secColor: Int) {
+        hrArcPaint.color = hrColor
+        minArcPaint.color = minColor
+        secArcPaint.color = secColor
+        hrNumPaint.color = hrColor
+        unitBigPaint.color = hrColor
+        subNumPaint.color = minColor
+        subUnitPaint.color = minColor
+        statusPaint.color = secColor
+        invalidate()
+    }
+
     fun setState(elapsedMs: Long, status: ShiftStatus?) {
         this.elapsedMs = elapsedMs.coerceAtLeast(0L)
         this.currentStatus = status
