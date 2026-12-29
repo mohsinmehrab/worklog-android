@@ -204,6 +204,27 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
         super.onResume()
         val prefs = (requireActivity().application as WorkLogApp).prefs
         timerDial.setRingColors(prefs.ringColorHr, prefs.ringColorMin, prefs.ringColorSec)
+        view?.let { root ->
+            val map = mapOf(
+                R.id.iv_dot_hr to prefs.ringColorHr,
+                R.id.iv_dot_min to prefs.ringColorMin,
+                R.id.iv_dot_sec to prefs.ringColorSec
+            )
+            map.forEach { (id, color) ->
+                root.findViewById<android.widget.ImageView>(id)?.imageTintList =
+                    android.content.res.ColorStateList.valueOf(color)
+            }
+        }
+        val viewRoot = view
+        if (viewRoot != null) {
+            val res = resources
+            val pkg = requireContext().packageName
+            listOf("dot_ring_hr" to prefs.ringColorHr, "dot_ring_min" to prefs.ringColorMin, "dot_ring_sec" to prefs.ringColorSec).forEach { (name, color) ->
+                val id = res.getIdentifier(name, "id", pkg)
+                val dot = if (id != 0) viewRoot.findViewById<android.view.View>(id) else null
+                dot?.background?.mutate()?.setTint(color)
+            }
+        }
         refreshAll()
         startTicker()
     }

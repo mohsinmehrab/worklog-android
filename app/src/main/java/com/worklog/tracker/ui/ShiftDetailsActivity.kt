@@ -159,6 +159,21 @@ class ShiftDetailsActivity : AppCompatActivity(), AppStateNotifier.Listener {
         super.onResume()
         val prefs = (application as WorkLogApp).prefs
         dialView.setRingColors(prefs.ringColorHr, prefs.ringColorMin, prefs.ringColorSec)
+        val actMap = mapOf(
+            R.id.iv_dot_hr to prefs.ringColorHr,
+            R.id.iv_dot_min to prefs.ringColorMin,
+            R.id.iv_dot_sec to prefs.ringColorSec
+        )
+        actMap.forEach { (id, color) ->
+            findViewById<android.widget.ImageView>(id)?.imageTintList =
+                android.content.res.ColorStateList.valueOf(color)
+        }
+        val res = resources
+        listOf("dot_ring_hr" to prefs.ringColorHr, "dot_ring_min" to prefs.ringColorMin, "dot_ring_sec" to prefs.ringColorSec).forEach { (name, color) ->
+            val id = res.getIdentifier(name, "id", packageName)
+            val dot = if (id != 0) findViewById<android.view.View>(id) else null
+            dot?.background?.mutate()?.setTint(color)
+        }
         if (!isCreating && !isEditing) {
             if (!reloadFromDb()) {
                 finish()
