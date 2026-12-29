@@ -93,7 +93,7 @@ class WorkLogPrefs(context: Context) {
         const val THEME_NIGHT = "night"
         const val THEME_AUTO = "auto"
         const val THEME_DAY = "day"
-    }
+    
 
     // WORKLOG_RING_COLORS
     var ringColorHr: Int
