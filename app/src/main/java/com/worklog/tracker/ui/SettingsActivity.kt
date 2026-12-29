@@ -258,6 +258,8 @@ class SettingsActivity : AppCompatActivity() {
             .setPositiveButton("Got it", null)
             .show()
 
+}
+
     // WORKLOG_HSV_PICKERS
     private fun bindRingColorPickers() {
         val rowHr = findViewById<android.view.View?>(
@@ -311,5 +313,4 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
     }
-}
 }
