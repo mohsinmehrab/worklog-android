@@ -368,6 +368,7 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
         val job = currentJob()
         if (job == null) {
             timerDial.setState(0L, null)
+            updateRunnerAnim(currentShift?.status == ShiftStatus.RUNNING)
             layoutStartInfo.visibility = View.GONE
             btnStartWork.visibility = View.VISIBLE
             layoutActiveButtons.visibility = View.GONE
@@ -377,6 +378,7 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
         val active = app.db.getActiveShiftForJob(job.id)
         if (active == null) {
             timerDial.setState(0L, null)
+            updateRunnerAnim(currentShift?.status == ShiftStatus.RUNNING)
             layoutStartInfo.visibility = View.VISIBLE
             tvStartInfo.text = "Rate: ${TimeFormatters.formatIncome(job.hourlyRate, job.currency)} / hr"
             btnStartWork.visibility = View.VISIBLE
@@ -384,6 +386,7 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
         } else {
             val now = System.currentTimeMillis()
             timerDial.setState(active.workedMs(now), active.status)
+            updateRunnerAnim(currentShift?.status == ShiftStatus.RUNNING)
             layoutStartInfo.visibility = View.VISIBLE
             tvStartInfo.text = "Work started at ${TimeFormatters.formatClock(active.startTimeMs)}"
             btnStartWork.visibility = View.GONE
