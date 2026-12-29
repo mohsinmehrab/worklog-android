@@ -108,7 +108,7 @@ object BackupManager {
         val jobs = mutableListOf<Job>()
         val jobsArr = root.optJSONArray("jobs") ?: JSONArray()
         for (i in 0 until jobsArr.length()) {
-            val o = jobsArr.getJSONObject(i)
+            val o = jobsArr.optJSONObject(i) ?: continue
             jobs.add(
                 Job(
                     id = o.getLong("id"),
@@ -124,7 +124,7 @@ object BackupManager {
         val shifts = mutableListOf<Shift>()
         val shiftsArr = root.optJSONArray("shifts") ?: JSONArray()
         for (i in 0 until shiftsArr.length()) {
-            val o = shiftsArr.getJSONObject(i)
+            val o = shiftsArr.optJSONObject(i) ?: continue
             shifts.add(
                 Shift(
                     id = o.getLong("id"),
@@ -146,7 +146,7 @@ object BackupManager {
         if (hasBreaksKey) {
             val breaksArr = root.getJSONArray("breaks")
             for (i in 0 until breaksArr.length()) {
-                val o = breaksArr.getJSONObject(i)
+                val o = breaksArr.optJSONObject(i) ?: continue
                 breaks.add(
                     ShiftBreak(
                         id = o.getLong("id"),
@@ -161,7 +161,7 @@ object BackupManager {
         val notes = mutableListOf<WorkNote>()
         val notesArr = root.optJSONArray("notes") ?: JSONArray()
         for (i in 0 until notesArr.length()) {
-            val o = notesArr.getJSONObject(i)
+            val o = notesArr.optJSONObject(i) ?: continue
             notes.add(
                 WorkNote(
                     id = o.getLong("id"),
@@ -177,7 +177,7 @@ object BackupManager {
         val reminders = mutableListOf<Reminder>()
         val remArr = root.optJSONArray("reminders") ?: JSONArray()
         for (i in 0 until remArr.length()) {
-            val o = remArr.getJSONObject(i)
+            val o = remArr.optJSONObject(i) ?: continue
             reminders.add(
                 Reminder(
                     id = o.getLong("id"),
@@ -231,5 +231,22 @@ object BackupManager {
 
         prefs.lastBackupMs = System.currentTimeMillis()
         fileName
+    }
+
+    private fun parseDateMillis(obj: JSONObject, key: String, fallback: Long = 0L): Long {
+        val raw = obj.opt(key) ?: return fallback
+        if (raw is Number) return raw.toLong()
+        if (raw is JSONObject) return raw.optLong("time", fallback)
+        val txt = raw.toString().trim()
+        txt.toLongOrNull()?.let { return it }
+        return try {
+            java.time.Instant.parse(txt).toEpochMilli()
+        } catch (_: Exception) {
+            try {
+                java.time.LocalDate.parse(txt).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+            } catch (_: Exception) {
+                fallback
+            }
+        }
     }
 }
