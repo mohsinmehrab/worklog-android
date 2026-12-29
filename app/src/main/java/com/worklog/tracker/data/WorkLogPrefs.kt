@@ -82,7 +82,7 @@ class WorkLogPrefs(context: Context) {
 
     var ringColorSec: Int
         get() = sp.getInt("ring_color_sec", 0xFFF59E0B.toInt())
-        set(value) { sp.edit().putInt("ring_color_sec", value).apply()
+        set(value) { sp.edit().putInt("ring_color_sec", value).apply() }
 
     companion object {
         private const val PREFS_NAME = "worklog_prefs"
@@ -107,5 +107,4 @@ class WorkLogPrefs(context: Context) {
         const val THEME_AUTO = "auto"
         const val THEME_DAY = "day"
     }
-}
 }
