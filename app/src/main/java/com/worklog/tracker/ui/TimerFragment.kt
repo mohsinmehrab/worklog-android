@@ -717,4 +717,32 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
             }
         }
     }
+
+    private var runnerAnim: android.animation.ObjectAnimator? = null
+
+    private fun updateRunnerAnim(isRunning: Boolean) {
+        val v = view ?: return
+        val id = resources.getIdentifier("iv_work_runner", "id", requireContext().packageName)
+        val icon = if (id != 0) v.findViewById<android.view.View>(id) else null
+        if (icon == null) return
+        if (runnerAnim == null) {
+            runnerAnim = android.animation.ObjectAnimator.ofPropertyValuesHolder(
+                icon,
+                android.animation.PropertyValuesHolder.ofFloat(android.view.View.TRANSLATION_X, -4f, 4f),
+                android.animation.PropertyValuesHolder.ofFloat(android.view.View.ROTATION, -8f, 8f)
+            ).apply {
+                duration = 320L
+                repeatCount = android.animation.ValueAnimator.INFINITE
+                repeatMode = android.animation.ValueAnimator.REVERSE
+                interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+            }
+        }
+        if (isRunning) {
+            if (runnerAnim?.isPaused == true) runnerAnim?.resume()
+            else if (runnerAnim?.isStarted != true) runnerAnim?.start()
+        } else {
+            if (runnerAnim?.isRunning == true) runnerAnim?.pause()
+            icon.rotation = 0f
+        }
+    }
 }

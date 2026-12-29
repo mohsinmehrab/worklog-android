@@ -174,13 +174,13 @@
                     android:layout_height="7dp"
                     android:layout_marginStart="12dp"
                     android:contentDescription="@null"
-                    android:id="@+id/iv_dot_sec"
-        android:src="@drawable/dot_sec" />
+                    android:id="@+id/iv_dot_min"
+        android:src="@drawable/dot_min" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:text="@string/ring_legend_sec"
+                    android:text="@string/ring_legend_min"
                     android:textColor="@color/wl_text_secondary"
                     android:textSize="10.5sp" />
 
@@ -189,13 +189,13 @@
                     android:layout_height="7dp"
                     android:layout_marginStart="12dp"
                     android:contentDescription="@null"
-                    android:id="@+id/iv_dot_min"
-        android:src="@drawable/dot_min" />
+                    android:id="@+id/iv_dot_sec"
+        android:src="@drawable/dot_sec" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:text="@string/ring_legend_min"
+                    android:text="@string/ring_legend_sec"
                     android:textColor="@color/wl_text_secondary"
                     android:textSize="10.5sp" />
             </LinearLayout>
