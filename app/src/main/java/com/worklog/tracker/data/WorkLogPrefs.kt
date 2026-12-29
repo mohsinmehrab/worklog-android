@@ -71,6 +71,19 @@ class WorkLogPrefs(context: Context) {
         get() = sp.getInt(KEY_BUBBLE_Y, -1)
         set(value) = sp.edit().putInt(KEY_BUBBLE_Y, value).apply()
 
+    // WORKLOG_RING_COLORS
+    var ringColorHr: Int
+        get() = sp.getInt("ring_color_hr", 0xFF2DD4BF.toInt())
+        set(value) { sp.edit().putInt("ring_color_hr", value).apply() }
+
+    var ringColorMin: Int
+        get() = sp.getInt("ring_color_min", 0xFF38BDF8.toInt())
+        set(value) { sp.edit().putInt("ring_color_min", value).apply() }
+
+    var ringColorSec: Int
+        get() = sp.getInt("ring_color_sec", 0xFFF59E0B.toInt())
+        set(value) { sp.edit().putInt("ring_color_sec", value).apply()
+
     companion object {
         private const val PREFS_NAME = "worklog_prefs"
         private const val KEY_SELECTED_JOB_ID = "selected_job_id"
@@ -93,18 +106,5 @@ class WorkLogPrefs(context: Context) {
         const val THEME_NIGHT = "night"
         const val THEME_AUTO = "auto"
         const val THEME_DAY = "day"
-
-    // WORKLOG_RING_COLORS
-    var ringColorHr: Int
-        get() = sp.getInt("ring_color_hr", 0xFF2DD4BF.toInt())
-        set(value) { sp.edit().putInt("ring_color_hr", value).apply() }
-
-    var ringColorMin: Int
-        get() = sp.getInt("ring_color_min", 0xFF38BDF8.toInt())
-        set(value) { sp.edit().putInt("ring_color_min", value).apply() }
-
-    var ringColorSec: Int
-        get() = sp.getInt("ring_color_sec", 0xFFF59E0B.toInt())
-        set(value) { sp.edit().putInt("ring_color_sec", value).apply() }
-}
+    }
 }
