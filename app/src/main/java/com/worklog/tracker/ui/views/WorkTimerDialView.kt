@@ -34,34 +34,34 @@ class WorkTimerDialView @JvmOverloads constructor(
     }
     private val hrArcPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = ContextCompat.getColor(context, R.color.wl_ring_hr)
+        color = android.graphics.Color.parseColor("#F59E0B")
         strokeCap = Paint.Cap.ROUND
     }
     private val secArcPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = ContextCompat.getColor(context, R.color.wl_ring_sec)
+        color = android.graphics.Color.parseColor("#2DD4BF")
         strokeCap = Paint.Cap.ROUND
     }
     private val minArcPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = ContextCompat.getColor(context, R.color.wl_ring_min)
+        color = android.graphics.Color.parseColor("#2DD4BF")
         strokeCap = Paint.Cap.ROUND
     }
     private val hrNumPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.wl_text_primary)
+        color = android.graphics.Color.parseColor("#2DD4BF")
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
     }
     private val unitBigPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.wl_text_secondary)
+        color = android.graphics.Color.parseColor("#2DD4BF")
     }
     private val subNumPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.wl_text_primary)
+        color = android.graphics.Color.parseColor("#2DD4BF")
     }
     private val subUnitPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.wl_text_secondary)
+        color = android.graphics.Color.parseColor("#2DD4BF")
     }
     private val statusPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.wl_text_primary)
+        color = android.graphics.Color.parseColor("#2DD4BF")
         letterSpacing = 0.08f
         textAlign = Paint.Align.CENTER
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
