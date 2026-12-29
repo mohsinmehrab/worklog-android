@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <!-- Left label column -->
+    <TextView
+        android:id="@+id/tv_node_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.92"
+        android:gravity="end"
+        android:paddingEnd="10dp"
+        android:textColor="@color/wl_text_primary"
+        android:textSize="14sp" />
+
+    <!-- Center axis node circle + top/bottom seamless connector stubs -->
+    <LinearLayout
+        android:layout_width="40dp"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <com.worklog.tracker.ui.views.TimelineConnectorView
+            android:id="@+id/node_stub_top"
+            android:layout_width="16dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <FrameLayout
+            android:id="@+id/node_circle_bg"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_timeline_node">
+
+            <ImageView
+                android:id="@+id/iv_node_icon"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null" />
+        </FrameLayout>
+
+        <com.worklog.tracker.ui.views.TimelineConnectorView
+            android:id="@+id/node_stub_bottom"
+            android:layout_width="16dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- Right date + HH:MM:SS column -->
+    <LinearLayout
+        android:id="@+id/node_time_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.08"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp">
+
+        <TextView
+            android:id="@+id/tv_node_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/wl_text_secondary"
+            android:textSize="11.5sp" />
+
+        <TextView
+            android:id="@+id/tv_node_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/wl_text_primary"
+            android:textSize="18sp" />
+    </LinearLayout>
+</LinearLayout>

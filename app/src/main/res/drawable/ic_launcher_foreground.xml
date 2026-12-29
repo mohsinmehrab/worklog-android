@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Coral Hours arc (outer) -->
+    <path
+        android:pathData="M54,24 A30,30 0 0,1 80,39"
+        android:strokeColor="#EA6A47"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Blue Seconds arc (middle) -->
+    <path
+        android:pathData="M54,31 A23,23 0 1,1 32,61"
+        android:strokeColor="#4E8DF5"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Amber Minutes arc (inner) -->
+    <path
+        android:pathData="M54,39 A15,15 0 1,1 40,59"
+        android:strokeColor="#F2B949"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Center play dot -->
+    <path
+        android:fillColor="#F2F4F7"
+        android:pathData="M51,48 L51,60 L61,54 Z" />
+</vector>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <!-- Left column: break duration + delete X circle (Edit mode) -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.92"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal"
+        android:paddingEnd="8dp">
+
+        <TextView
+            android:id="@+id/tv_break_duration"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:lineSpacingExtra="1dp"
+            android:textColor="@color/wl_timeline_break_text"
+            android:textSize="11.5sp" />
+
+        <FrameLayout
+            android:id="@+id/btn_remove_break"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_remove_break_circle"
+            android:contentDescription="@string/cd_remove_break"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_close" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Center wavy vertical break connector -->
+    <com.worklog.tracker.ui.views.TimelineConnectorView
+        android:id="@+id/break_connector"
+        android:layout_width="40dp"
+        android:layout_height="match_parent"
+        android:minHeight="58dp" />
+
+    <!-- Right spacer -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.08" />
+</LinearLayout>

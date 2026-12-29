@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="4dp">
+
+    <!-- < Period Label > -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btn_prev_period"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_prev"
+            android:src="@drawable/ic_chevron_left" />
+
+        <TextView
+            android:id="@+id/tv_period_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="@color/wl_text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btn_next_period"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_next"
+            android:src="@drawable/ic_chevron_right" />
+    </LinearLayout>
+
+    <!-- Chart controls row: Bar | Line (left) and Time | Income (right) -->
+    <LinearLayout
+        android:id="@+id/layout_chart_metric_toggle"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="126dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_segment_container"
+            android:orientation="horizontal"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/btn_hist_chart_bar"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/style_bar"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_hist_chart_line"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/style_line"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="148dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_segment_container"
+            android:orientation="horizontal"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/btn_hist_chart_time"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/metric_time"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_hist_chart_income"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/metric_income"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Chart or Empty-range placeholder -->
+    <com.worklog.tracker.ui.views.WorkBarChartView
+        android:id="@+id/chart_history"
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:layout_marginTop="4dp" />
+
+    <!-- Legend shown only in Line chart mode -->
+    <LinearLayout
+        android:id="@+id/layout_hist_chart_legend"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="12dp"
+            android:layout_height="2dp"
+            android:background="@drawable/bg_legend_solid" />
+
+        <TextView
+            android:id="@+id/tv_hist_legend_cur"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:text="@string/legend_current"
+            android:textColor="@color/wl_text_secondary"
+            android:textSize="11sp" />
+
+        <View
+            android:layout_width="18dp"
+            android:layout_height="3dp"
+            android:layout_marginStart="14dp"
+            android:background="@drawable/bg_legend_dash"
+            android:layerType="software" />
+
+        <TextView
+            android:id="@+id/tv_hist_legend_prev"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:text="@string/legend_compare"
+            android:textColor="@color/wl_text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_chart_empty"
+        android:layout_width="match_parent"
+        android:layout_height="112dp"
+        android:gravity="center"
+        android:text="@string/empty_date_range"
+        android:textColor="@color/wl_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <!-- Summary rows with inline Zomato-style % delta vs previous period -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical">
+
+        <!-- Total time -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/total_time"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="14sp" />
+            <ImageView
+                android:id="@+id/iv_hist_work_arrow"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_trend_flat" />
+            <TextView
+                android:id="@+id/tv_hist_work_delta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:textColor="@color/wl_trend_flat"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tv_period_total"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/wl_divider" />
+
+        <!-- Income -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/income_label"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="14sp" />
+            <ImageView
+                android:id="@+id/iv_hist_income_arrow"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_trend_flat" />
+            <TextView
+                android:id="@+id/tv_hist_income_delta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:textColor="@color/wl_trend_flat"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tv_period_income"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/wl_divider" />
+
+        <!-- Average time / active day -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/average_label"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/tv_period_average"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/wl_divider" />
+
+        <!-- Avg. income / active day + inline % delta -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/avg_income_label"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="14sp" />
+            <ImageView
+                android:id="@+id/iv_hist_avg_income_arrow"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_trend_flat" />
+            <TextView
+                android:id="@+id/tv_hist_avg_income_delta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:textColor="@color/wl_trend_flat"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tv_period_avg_income"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/wl_divider" />
+
+        <!-- Break time + % share + delta -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/break_time_label"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="14sp" />
+            <ImageView
+                android:id="@+id/iv_hist_break_arrow"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_trend_flat" />
+            <TextView
+                android:id="@+id/tv_hist_break_delta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:textColor="@color/wl_trend_flat"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tv_period_break_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/wl_divider" />
+
+        <!-- Break cost + % of potential + delta -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/break_cost_label"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="14sp" />
+            <ImageView
+                android:id="@+id/iv_hist_break_cost_arrow"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_trend_flat" />
+            <TextView
+                android:id="@+id/tv_hist_break_cost_delta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:textColor="@color/wl_trend_flat"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tv_period_break_cost"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/wl_divider" />
+
+        <!-- Breaks count + avg break -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/breaks_label"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/tv_period_breaks_meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/wl_divider" />
+
+        <!-- Avg. per shift (work + income) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/avg_shift_label"
+                android:textColor="@color/wl_text_secondary"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/tv_period_avg_shift"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wl_text_primary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/wl_divider" />
+    </LinearLayout>
+</LinearLayout>

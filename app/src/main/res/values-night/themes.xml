@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.WorkLog" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/wl_accent_blue</item>
+        <item name="colorPrimaryVariant">@color/wl_accent_blue</item>
+        <item name="colorOnPrimary">@color/wl_white</item>
+        <item name="colorSecondary">@color/wl_accent_blue</item>
+        <item name="colorOnSecondary">@color/wl_white</item>
+        <item name="android:windowBackground">@color/wl_bg</item>
+        <item name="android:statusBarColor">@color/wl_bg</item>
+        <item name="android:navigationBarColor">@color/wl_nav_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/wl_text_primary</item>
+        <item name="android:textColorSecondary">@color/wl_text_secondary</item>
+        <item name="colorSurface">@color/wl_surface</item>
+        <item name="colorOnSurface">@color/wl_text_primary</item>
+        <item name="alertDialogTheme">@style/Theme.WorkLog.Dialog</item>
+    </style>
+
+    <style name="Theme.WorkLog.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorSurface">@color/wl_surface</item>
+        <item name="colorPrimary">@color/wl_accent_blue</item>
+    </style>
+</resources>

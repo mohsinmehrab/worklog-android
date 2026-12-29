@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="wl_screen_pad">16dp</dimen>
+    <dimen name="wl_card_radius">12dp</dimen>
+    <dimen name="wl_popup_width">272dp</dimen>
+    <dimen name="wl_bubble_size">56dp</dimen>
+</resources>
