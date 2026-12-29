@@ -83,7 +83,7 @@
     <string name="break_time_label">Break time</string>
     <string name="breaks_label">Breaks</string>
     <string name="empty_date_range">No data recorded in this date range.</string>
-    <string name="empty_history_prompt">This is where you'll see the History of Time spent at Work. You can add an entry manually by pressing the plus button.</string>
+    <string name="empty_history_prompt">This is where you\'ll see the History of Time spent at Work. You can add an entry manually by pressing the plus button.</string>
     <string name="work_break_split">Time split</string>
     <string name="break_ratio_label">Break share</string>
     <string name="work_ratio_label">Work share</string>
