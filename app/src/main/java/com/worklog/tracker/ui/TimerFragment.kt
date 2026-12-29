@@ -202,22 +202,19 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
 
     override fun onResume() {
         super.onResume()
+        applyRingColorsAndLegend()
         val prefs = (requireActivity().application as WorkLogApp).prefs
         timerDial.setRingColors(prefs.ringColorHr, prefs.ringColorMin, prefs.ringColorSec)
         view?.let { root ->
-            val pkg = requireContext().packageName
-            listOf(
-                "iv_dot_hr" to prefs.ringColorHr,
-                "iv_dot_min" to prefs.ringColorMin,
-                "iv_dot_sec" to prefs.ringColorSec
-            ).forEach { (name, color) ->
-                val id = resources.getIdentifier(name, "id", pkg)
-                if (id != 0) {
-                    root.findViewById<android.widget.ImageView>(id)?.imageTintList =
-                        android.content.res.ColorStateList.valueOf(color)
-                }
+            val map = mapOf(
+                R.id.iv_dot_hr to prefs.ringColorHr,
+                R.id.iv_dot_min to prefs.ringColorMin,
+                R.id.iv_dot_sec to prefs.ringColorSec
+            )
+            map.forEach { (id, color) ->
+                root.findViewById<android.widget.ImageView>(id)?.imageTintList =
+                    android.content.res.ColorStateList.valueOf(color)
             }
-        }
         }
         val viewRoot = view
         if (viewRoot != null) {
@@ -701,5 +698,23 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
             .setMessage(msg.toString())
             .setPositiveButton("OK", null)
             .show()
+    }
+
+    private fun applyRingColorsAndLegend() {
+        val v = view ?: return
+        val prefs = (requireActivity().application as WorkLogApp).prefs
+        timerDial.setRingColors(prefs.ringColorHr, prefs.ringColorMin, prefs.ringColorSec)
+        val pkg = requireContext().packageName
+        listOf(
+            "iv_dot_hr" to prefs.ringColorHr,
+            "iv_dot_min" to prefs.ringColorMin,
+            "iv_dot_sec" to prefs.ringColorSec
+        ).forEach { (name, color) ->
+            val id = resources.getIdentifier(name, "id", pkg)
+            if (id != 0) {
+                v.findViewById<android.widget.ImageView>(id)?.imageTintList =
+                    android.content.res.ColorStateList.valueOf(color)
+            }
+        }
     }
 }
