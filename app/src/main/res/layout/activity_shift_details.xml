@@ -159,7 +159,8 @@
                     android:layout_width="7dp"
                     android:layout_height="7dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/dot_hr" />
+                    android:id="@+id/iv_dot_hr"
+        android:src="@drawable/dot_hr" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -173,7 +174,8 @@
                     android:layout_height="7dp"
                     android:layout_marginStart="12dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/dot_sec" />
+                    android:id="@+id/iv_dot_sec"
+        android:src="@drawable/dot_sec" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -187,7 +189,8 @@
                     android:layout_height="7dp"
                     android:layout_marginStart="12dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/dot_min" />
+                    android:id="@+id/iv_dot_min"
+        android:src="@drawable/dot_min" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
