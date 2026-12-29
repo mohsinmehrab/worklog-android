@@ -108,3 +108,4 @@ class WorkLogPrefs(context: Context) {
         const val THEME_DAY = "day"
     }
 }
+}
