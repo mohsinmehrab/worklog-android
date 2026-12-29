@@ -107,6 +107,7 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         app = application as WorkLogApp
         setContentView(R.layout.activity_settings)
+        bindRingColorPickers()
 
         findViewById<ImageButton>(R.id.btn_settings_back).setOnClickListener { finish() }
 
@@ -256,5 +257,12 @@ class SettingsActivity : AppCompatActivity() {
             }
             .setPositiveButton("Got it", null)
             .show()
+    }
+
+    // WORKLOG_HSV_PICKERS
+    private fun showRingColorPickers() {
+        com.worklog.tracker.ui.dialogs.ColorPickerDialog.show(
+            this, "Hours ring color", app.prefs.ringColorHr
+        ) { c -> app.prefs.ringColorHr = c }
     }
 }

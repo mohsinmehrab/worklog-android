@@ -123,8 +123,8 @@ class WorkTimerDialView @JvmOverloads constructor(
         val gap = 4.5f * density * s
 
         val rHr = tickInnerMajor - 8f * density * s - hrStroke / 2f
-        val rSec = rHr - hrStroke / 2f - gap - secStroke / 2f
-        val rMin = rSec - secStroke / 2f - gap - minStroke / 2f
+        val rMin = rHr - hrStroke / 2f - gap - minStroke / 2f
+        val rSec = rMin - minStroke / 2f - gap - secStroke / 2f
 
         rectHr.set(cx - rHr, cy - rHr, cx + rHr, cy + rHr)
         rectSec.set(cx - rSec, cy - rSec, cx + rSec, cy + rSec)
