@@ -41,11 +41,11 @@
     <string name="theme_night">Night</string>
     <string name="theme_auto">Auto</string>
     <string name="theme_day">Day</string>
-    <string name="backup_restore">Backup & Restore</string>
+    <string name="backup_restore">Backup &amp; Restore</string>
     <string name="daily_auto_backup">Daily automatic Backup</string>
     <string name="floating_bubble_title">Floating bubble</string>
     <string name="floating_bubble_sub">Draggable overlay over other apps</string>
-    <string name="vivo_tips_title">Background & overlay setup tips</string>
+    <string name="vivo_tips_title">Background &amp; overlay setup tips</string>
     <string name="vivo_tips_sub">For vivo Y72 5G / Funtouch OS 13</string>
     <string name="date_range_label">Date range</string>
     <string name="job_label">Job</string>
@@ -78,7 +78,7 @@
     <string name="cd_save">Save changes</string>
     <string name="cd_delete">Delete shift</string>
     <string name="cd_remove_break">Remove break</string>
-    <string name="insights_title">Work, Income & Break Insights</string>
+    <string name="insights_title">Work, Income &amp; Break Insights</string>
     <string name="work_time_label">Work time</string>
     <string name="break_time_label">Break time</string>
     <string name="breaks_label">Breaks</string>
