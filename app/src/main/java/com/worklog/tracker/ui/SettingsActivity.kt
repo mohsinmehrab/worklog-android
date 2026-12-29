@@ -257,12 +257,58 @@ class SettingsActivity : AppCompatActivity() {
             }
             .setPositiveButton("Got it", null)
             .show()
-    }
-
     // WORKLOG_HSV_PICKERS
-    private fun showRingColorPickers() {
-        com.worklog.tracker.ui.dialogs.ColorPickerDialog.show(
-            this, "Hours ring color", app.prefs.ringColorHr
-        ) { c -> app.prefs.ringColorHr = c }
+    private fun bindRingColorPickers() {
+        val rowHr = findViewById<android.view.View?>(
+            resources.getIdentifier("row_color_hr", "id", packageName)
+        )
+        val rowMin = findViewById<android.view.View?>(
+            resources.getIdentifier("row_color_min", "id", packageName)
+        )
+        val rowSec = findViewById<android.view.View?>(
+            resources.getIdentifier("row_color_sec", "id", packageName)
+        )
+        val swatchHr = findViewById<android.view.View?>(
+            resources.getIdentifier("swatch_color_hr", "id", packageName)
+        )
+        val swatchMin = findViewById<android.view.View?>(
+            resources.getIdentifier("swatch_color_min", "id", packageName)
+        )
+        val swatchSec = findViewById<android.view.View?>(
+            resources.getIdentifier("swatch_color_sec", "id", packageName)
+        )
+
+        fun refreshSwatches() {
+            swatchHr?.setBackgroundColor(app.prefs.ringColorHr)
+            swatchMin?.setBackgroundColor(app.prefs.ringColorMin)
+            swatchSec?.setBackgroundColor(app.prefs.ringColorSec)
+        }
+        refreshSwatches()
+
+        rowHr?.setOnClickListener {
+            com.worklog.tracker.ui.dialogs.ColorPickerDialog.show(
+                this, "Hours ring color", app.prefs.ringColorHr
+            ) { c ->
+                app.prefs.ringColorHr = c
+                refreshSwatches()
+            }
+        }
+        rowMin?.setOnClickListener {
+            com.worklog.tracker.ui.dialogs.ColorPickerDialog.show(
+                this, "Minutes ring color", app.prefs.ringColorMin
+            ) { c ->
+                app.prefs.ringColorMin = c
+                refreshSwatches()
+            }
+        }
+        rowSec?.setOnClickListener {
+            com.worklog.tracker.ui.dialogs.ColorPickerDialog.show(
+                this, "Seconds ring color", app.prefs.ringColorSec
+            ) { c ->
+                app.prefs.ringColorSec = c
+                refreshSwatches()
+            }
+        }
     }
+}
 }
