@@ -342,8 +342,10 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
         val job = currentJob() ?: return
         val active = app.db.getActiveShiftForJob(job.id) ?: return
         if (active.status == ShiftStatus.RUNNING) {
+                updateRunnerAnim(true)
             app.db.pauseShift(active)
         } else if (active.status == ShiftStatus.PAUSED) {
+                updateRunnerAnim(false)
             app.db.resumeShift(active)
         }
         AppStateNotifier.notifyDataChanged()
@@ -368,9 +370,7 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
         val job = currentJob()
         if (job == null) {
             timerDial.setState(0L, null)
-            updateRunnerAnim(
-            view?.findViewById<android.widget.TextView>(
-                resources.getIdentifier("tv_status", "id", requireContext().packageName)
+            updateRunnerAnim(active.status == ShiftStatus.RUNNING).packageName)
             )?.text?.toString()?.contains("BREAK", ignoreCase = true) != true
         )
             layoutStartInfo.visibility = View.GONE
@@ -382,9 +382,7 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
         val active = app.db.getActiveShiftForJob(job.id)
         if (active == null) {
             timerDial.setState(0L, null)
-            updateRunnerAnim(
-            view?.findViewById<android.widget.TextView>(
-                resources.getIdentifier("tv_status", "id", requireContext().packageName)
+            updateRunnerAnim(active.status == ShiftStatus.RUNNING).packageName)
             )?.text?.toString()?.contains("BREAK", ignoreCase = true) != true
         )
             layoutStartInfo.visibility = View.VISIBLE
@@ -394,9 +392,7 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
         } else {
             val now = System.currentTimeMillis()
             timerDial.setState(active.workedMs(now), active.status)
-            updateRunnerAnim(
-            view?.findViewById<android.widget.TextView>(
-                resources.getIdentifier("tv_status", "id", requireContext().packageName)
+            updateRunnerAnim(active.status == ShiftStatus.RUNNING).packageName)
             )?.text?.toString()?.contains("BREAK", ignoreCase = true) != true
         )
             layoutStartInfo.visibility = View.VISIBLE
