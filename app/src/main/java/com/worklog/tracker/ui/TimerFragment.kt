@@ -733,10 +733,11 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
         }
     }
 
-    private var runnerAnim: android.animation.ObjectAnimator? = null
+        private var runnerAnim: android.animation.AnimatorSet? = null
 
     private fun updateRunnerAnim(isRunning: Boolean) {
         val v = view ?: return
+        val density = resources.displayMetrics.density
         val id = resources.getIdentifier("iv_work_runner", "id", requireContext().packageName)
         val startInfoId = resources.getIdentifier("layout_start_info", "id", requireContext().packageName)
         val startInfo = if (startInfoId != 0) v.findViewById<android.view.ViewGroup>(startInfoId) else null
@@ -744,25 +745,43 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
             ?: (0 until (startInfo?.childCount ?: 0))
                 .mapNotNull { startInfo?.getChildAt(it) }
                 .firstOrNull { it is android.widget.ImageView }
-        if (icon == null) return
-        if (runnerAnim == null) {
-            runnerAnim = android.animation.ObjectAnimator.ofPropertyValuesHolder(
-                icon,
-                android.animation.PropertyValuesHolder.ofFloat(android.view.View.TRANSLATION_X, -4f, 4f),
-                android.animation.PropertyValuesHolder.ofFloat(android.view.View.ROTATION, -8f, 8f)
-            ).apply {
-                duration = 320L
-                repeatCount = android.animation.ValueAnimator.INFINITE
-                repeatMode = android.animation.ValueAnimator.REVERSE
-                interpolator = android.view.animation.AccelerateDecelerateInterpolator()
-            }
-        }
-        if (isRunning) {
-            if (runnerAnim?.isPaused == true) runnerAnim?.resume()
-            else if (runnerAnim?.isStarted != true) runnerAnim?.start()
-        } else {
-            if (runnerAnim?.isRunning == true) runnerAnim?.pause()
+            ?: return
+
+        if (!isRunning) {
+            runnerAnim?.cancel()
+            runnerAnim = null
+            icon.animate().cancel()
+            icon.translationX = 0f
+            icon.translationY = 0f
             icon.rotation = 0f
+            return
+        }
+
+        if (runnerAnim?.isRunning == true) return
+
+        val dx = 4f * density
+        val dy = 2.5f * density
+        val moveX = android.animation.ObjectAnimator.ofFloat(icon, android.view.View.TRANSLATION_X, -dx, dx).apply {
+            duration = 450L
+            repeatCount = android.animation.ValueAnimator.INFINITE
+            repeatMode = android.animation.ValueAnimator.REVERSE
+            interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+        }
+        val hopY = android.animation.ObjectAnimator.ofFloat(icon, android.view.View.TRANSLATION_Y, 0f, -dy).apply {
+            duration = 225L
+            repeatCount = android.animation.ValueAnimator.INFINITE
+            repeatMode = android.animation.ValueAnimator.REVERSE
+            interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+        }
+        val tilt = android.animation.ObjectAnimator.ofFloat(icon, android.view.View.ROTATION, -10f, 10f).apply {
+            duration = 450L
+            repeatCount = android.animation.ValueAnimator.INFINITE
+            repeatMode = android.animation.ValueAnimator.REVERSE
+            interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+        }
+        runnerAnim = android.animation.AnimatorSet().apply {
+            playTogether(moveX, hopY, tilt)
+            start()
         }
     }
 }
