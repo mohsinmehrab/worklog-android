@@ -738,7 +738,12 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
     private fun updateRunnerAnim(isRunning: Boolean) {
         val v = view ?: return
         val id = resources.getIdentifier("iv_work_runner", "id", requireContext().packageName)
-        val icon = if (id != 0) v.findViewById<android.view.View>(id) else null
+        val startInfoId = resources.getIdentifier("layout_start_info", "id", requireContext().packageName)
+        val startInfo = if (startInfoId != 0) v.findViewById<android.view.ViewGroup>(startInfoId) else null
+        val icon = (if (id != 0) v.findViewById<android.view.View>(id) else null)
+            ?: (0 until (startInfo?.childCount ?: 0))
+                .mapNotNull { startInfo?.getChildAt(it) }
+                .firstOrNull { it is android.widget.ImageView }
         if (icon == null) return
         if (runnerAnim == null) {
             runnerAnim = android.animation.ObjectAnimator.ofPropertyValuesHolder(
