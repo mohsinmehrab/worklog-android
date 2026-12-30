@@ -33,11 +33,11 @@ jobs:
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
       - name: Stage APK for upload
-        run: mkdir -p dist && cp app/build/outputs/apk/debug/app-debug.apk dist/worklog-debug.apk
+        run: mkdir -p dist && zip -j dist/worklog-debug.zip app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          path: dist/worklog-debug.apk
+          path: dist/worklog-debug.zip
           archive: false
           retention-days: 30
