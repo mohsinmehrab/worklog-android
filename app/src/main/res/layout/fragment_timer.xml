@@ -33,13 +33,11 @@
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
-            <ImageView
-            android:id="@+id/iv_work_runner"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_marginStart="2dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_arrow_drop_down" />
+            <com.worklog.tracker.WorkRunnerView
+        android:id="@+id/work_runner_view"
+        android:layout_width="48dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="6dp" />
         </LinearLayout>
 
         <ImageButton

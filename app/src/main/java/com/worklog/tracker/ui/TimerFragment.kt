@@ -345,7 +345,7 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
                 updateRunnerAnim(false)
             app.db.pauseShift(active)
         } else if (active.status == ShiftStatus.PAUSED) {
-                updateRunnerAnim(false)
+                updateRunnerAnim(true)
             app.db.resumeShift(active)
         }
         AppStateNotifier.notifyDataChanged()
@@ -727,26 +727,18 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
 
     private fun updateRunnerAnim(isRunning: Boolean) {
         val v = view ?: return
-        val density = resources.displayMetrics.density
-        val pkg = requireContext().packageName
-        val id = resources.getIdentifier("iv_work_runner", "id", pkg)
-        val startInfoId = resources.getIdentifier("layout_start_info", "id", pkg)
-        val startInfo = if (startInfoId != 0) v.findViewById<android.view.ViewGroup>(startInfoId) else null
-        val icon = (if (id != 0) v.findViewById<android.view.View>(id) else null)
-            ?: (0 until (startInfo?.childCount ?: 0))
-                .mapNotNull { startInfo?.getChildAt(it) }
-                .firstOrNull { it is android.widget.ImageView }
-            ?: return
-
-        if (!isRunning) {
-            runnerAnims.forEach { it.cancel() }
-            runnerAnims.clear()
-            icon.animate().cancel()
-            icon.translationX = 0f
-            icon.translationY = 0f
-            icon.rotation = 0f
-            return
+        val runner = v.findViewById<com.worklog.tracker.WorkRunnerView>(
+            resources.getIdentifier("work_runner_view", "id", requireContext().packageName)
+        ) ?: return
+        val job = currentJob()
+        val active = job?.let { app.db.getActiveShiftForJob(it.id) }
+        val state = when {
+            active == null -> com.worklog.tracker.WorkRunnerView.State.IDLE
+            active.status == ShiftStatus.RUNNING || isRunning -> com.worklog.tracker.WorkRunnerView.State.RUNNING
+            else -> com.worklog.tracker.WorkRunnerView.State.BREAK
         }
+        runner.setRunnerState(state)
+    }
 
         if (runnerAnims.any { it.isRunning }) return
 
