@@ -345,7 +345,7 @@ class TimerFragment : Fragment(), AppStateNotifier.Listener {
                 updateRunnerAnim(true)
             app.db.pauseShift(active)
         } else if (active.status == ShiftStatus.PAUSED) {
-                updateRunnerAnim(false) updateRunnerAnim(false)
+                updateRunnerAnim(false)
             app.db.resumeShift(active)
         }
         AppStateNotifier.notifyDataChanged()
